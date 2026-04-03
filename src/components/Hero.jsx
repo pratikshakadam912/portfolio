@@ -30,8 +30,8 @@ const Hero = () => {
 
     return (
         <section className="h-screen flex items-center justify-center 
-    bg-white text-black dark:bg-black dark:text-white 
-    relative overflow-hidden font-[Poppins]">
+        bg-white text-black dark:bg-black dark:text-white 
+        relative overflow-hidden font-[Poppins]">
 
             {/* BACKGROUND GLOW */}
             <motion.div
@@ -66,7 +66,7 @@ const Hero = () => {
                     I'm
                 </motion.h1>
 
-                {/* 💎 NAME (GRADIENT + GLITCH COMBO) */}
+                {/* NAME */}
                 <motion.h1
                     variants={{
                         hidden: { opacity: 0, scale: 0.85 },
@@ -75,7 +75,6 @@ const Hero = () => {
                     animate={{ x: [0, -2, 2, -1, 1, 0] }}
                     transition={{ duration: 0.6, delay: 0.3 }}
                     className="text-5xl md:text-8xl font-bold font-[Orbitron] gradient-text glitch"
-                    data-text="Pratiksha"
                 >
                     Pratiksha
                 </motion.h1>
@@ -100,22 +99,33 @@ const Hero = () => {
                     }}
                     className="flex flex-col md:flex-row gap-4 justify-center mt-8"
                 >
-                    {/* Primary */}
-                    <button className="px-6 py-3 rounded-lg 
-          bg-gradient-to-r from-blue-500 to-purple-500 
-          hover:scale-110 hover:shadow-[0_0_30px_rgba(59,130,246,0.8)] 
-          transition duration-300">
+
+                    <button
+                        onClick={() => {
+                            const section = document.getElementById("projects");
+                            if (section) {
+                                section.scrollIntoView({ behavior: "smooth" });
+                            }
+                        }}
+                        className="px-6 py-3 rounded-lg 
+  bg-gradient-to-r from-blue-500 to-purple-500 
+  hover:scale-110 transition duration-300">
                         View Projects
                     </button>
 
-                    {/* Secondary */}
-                    <button className="px-6 py-3 rounded-lg 
-          border border-gray-400 dark:border-gray-600 
-          hover:bg-black hover:text-white 
-          dark:hover:bg-white dark:hover:text-black 
-          hover:scale-110 transition duration-300">
+                    <button
+                        onClick={() => {
+                            const section = document.getElementById("contact");
+                            if (section) {
+                                section.scrollIntoView({ behavior: "smooth" });
+                            }
+                        }}
+                        className="px-6 py-3 rounded-lg 
+  border border-gray-400 
+  hover:scale-110 transition duration-300">
                         Contact Me
                     </button>
+
                 </motion.div>
 
                 {/* SCROLL */}

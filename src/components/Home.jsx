@@ -12,13 +12,14 @@ export default function Home() {
     return (
         <>
             <Navbar />
-            <Hero />
-            <About />
-            <Projects />
-            <Contact />
-            <Footer />
 
-
+            <div className="pt-20">
+                <Hero />
+                <About />
+                <Projects />
+                <Contact />
+                <Footer />
+            </div>
         </>
     );
 }

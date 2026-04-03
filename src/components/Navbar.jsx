@@ -12,7 +12,7 @@ const Navbar = () => {
 
     const navItems = ["home", "about", "projects", "contact"];
 
-    // APPLY THEME
+    // THEME APPLY
     useEffect(() => {
         const root = window.document.documentElement;
 
@@ -26,48 +26,60 @@ const Navbar = () => {
     }, [theme]);
 
     return (
-        <nav className="fixed top-0 w-full z-50 backdrop-blur-md bg-white/30 dark:bg-black/30 border-b border-gray-300 dark:border-white/10">
+        <>
+            {/* NAVBAR */}
+            <nav className="fixed top-0 left-0 right-0 w-full z-[9999] bg-white dark:bg-black shadow-md">
 
-            <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
+                <div className="w-full max-w-7xl mx-auto flex justify-between items-center px-4 sm:px-6 py-4">
 
-                {/* LOGO */}
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-                    Pratiksha
-                </h1>
+                    {/* LOGO */}
+                    <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
+                        Pratiksha
+                    </h1>
 
-                {/* DESKTOP MENU */}
-                <ul className="hidden md:flex gap-8 font-medium text-black dark:text-white">
-                    {navItems.map((section) => (
-                        <li key={section} className="relative group cursor-pointer">
-                            <Link to={section} smooth duration={500}>
-                                {section.toUpperCase()}
-                            </Link>
-                            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 group-hover:w-full"></span>
-                        </li>
-                    ))}
-                </ul>
+                    {/* DESKTOP MENU */}
+                    <ul className="hidden md:flex gap-8 font-medium text-black dark:text-white">
+                        {navItems.map((section) => (
+                            <li key={section} className="relative group cursor-pointer">
 
-                {/* RIGHT SIDE */}
-                <div className="flex items-center gap-4">
+                                <Link
+                                    to={section}
+                                    smooth={true}
+                                    duration={500}
+                                    offset={-70}
+                                    spy={true}
+                                    activeClass="text-blue-500"
+                                >
+                                    {section.toUpperCase()}
+                                </Link>
 
-                    {/* THEME TOGGLE */}
-                    <button
-                        onClick={() =>
-                            setTheme(theme === "dark" ? "light" : "dark")
-                        }
-                        className="text-xl text-black dark:text-white hover:scale-110 transition"
-                    >
-                        {theme === "dark" ? <FaSun /> : <FaMoon />}
-                    </button>
+                                <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 group-hover:w-full"></span>
+                            </li>
+                        ))}
+                    </ul>
 
-                    {/* MOBILE MENU BUTTON */}
-                    <div className="md:hidden text-xl text-black dark:text-white">
-                        <button onClick={() => setIsOpen(true)}>
-                            <FaBars />
+                    {/* RIGHT SIDE */}
+                    <div className="flex items-center gap-4">
+
+                        {/* THEME */}
+                        <button
+                            onClick={() =>
+                                setTheme(theme === "dark" ? "light" : "dark")
+                            }
+                            className="text-lg sm:text-xl text-black dark:text-white"
+                        >
+                            {theme === "dark" ? <FaSun /> : <FaMoon />}
                         </button>
+
+                        {/* MOBILE MENU BUTTON */}
+                        <div className="md:hidden text-xl text-black dark:text-white">
+                            <button onClick={() => setIsOpen(true)}>
+                                <FaBars />
+                            </button>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </nav>
 
             {/* MOBILE MENU */}
             <AnimatePresence>
@@ -76,10 +88,10 @@ const Navbar = () => {
                         initial={{ x: "100%" }}
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
-                        transition={{ duration: 0.4 }}
-                        className="fixed top-0 right-0 w-[70%] h-screen bg-white dark:bg-black flex flex-col items-center justify-center gap-8 text-lg text-black dark:text-white"
+                        transition={{ duration: 0.3 }}
+                        className="fixed top-0 right-0 w-full h-screen z-[9998] bg-white dark:bg-black flex flex-col items-center justify-center gap-8 text-lg text-black dark:text-white"
                     >
-                        {/* CLOSE BUTTON */}
+                        {/* CLOSE */}
                         <button
                             className="absolute top-6 right-6 text-2xl"
                             onClick={() => setIsOpen(false)}
@@ -92,10 +104,13 @@ const Navbar = () => {
                             <Link
                                 key={section}
                                 to={section}
-                                smooth
+                                smooth={true}
                                 duration={500}
+                                offset={-70}
+                                spy={true}
+                                activeClass="text-blue-500"
                                 onClick={() => setIsOpen(false)}
-                                className="cursor-pointer hover:text-blue-400 transition"
+                                className="cursor-pointer hover:text-blue-400 text-2xl"
                             >
                                 {section.toUpperCase()}
                             </Link>
@@ -103,7 +118,7 @@ const Navbar = () => {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </nav>
+        </>
     );
 };
 

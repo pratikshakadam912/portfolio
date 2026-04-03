@@ -35,7 +35,7 @@ const projects = [
 const Projects = () => {
     const [hovered, setHovered] = useState(null);
 
-    const handleMouseMove = (e, index) => {
+    const handleMouseMove = (e) => {
         const card = e.currentTarget;
         const rect = card.getBoundingClientRect();
 
@@ -53,27 +53,26 @@ const Projects = () => {
     };
 
     return (
-        <section className="min-h-screen bg-black text-white px-6 py-20">
+        <section
+            id="projects"
+            name="projects"
+            className="min-h-screen bg-black text-white px-6 py-20"
+        >
             <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
                 Projects
             </h2>
 
             <div className="grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
                 {projects.map((proj, index) => (
-                    <div
-                        key={proj.title}
-                        className="perspective"
-                    >
+                    <div key={proj.title} className="perspective">
                         <motion.div
-                            onMouseMove={(e) => handleMouseMove(e, index)}
+                            onMouseMove={handleMouseMove}
                             onMouseLeave={resetTilt}
                             onMouseEnter={() => setHovered(index)}
                             initial={{ opacity: 0, y: 60 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             transition={{ delay: index * 0.2 }}
                             className="relative bg-[#111] rounded-xl p-6 transition duration-300 transform-gpu will-change-transform"
-
-                            // disable tilt on mobile
                             style={{
                                 transform:
                                     typeof window !== "undefined" &&
@@ -105,12 +104,17 @@ const Projects = () => {
                                 </h3>
 
                                 {/* DESC */}
-                                <p className="text-gray-400 mb-4">{proj.desc}</p>
+                                <p className="text-gray-400 mb-4">
+                                    {proj.desc}
+                                </p>
 
                                 {/* TECH */}
                                 <div className="flex flex-wrap gap-2 mb-4">
                                     {proj.tech.map((t, i) => (
-                                        <span key={i} className="text-xs bg-gray-800 px-2 py-1 rounded">
+                                        <span
+                                            key={i}
+                                            className="text-xs bg-gray-800 px-2 py-1 rounded"
+                                        >
                                             {t}
                                         </span>
                                     ))}
@@ -118,10 +122,21 @@ const Projects = () => {
 
                                 {/* BUTTONS */}
                                 <div className="flex gap-4">
-                                    <a href={proj.github} className="flex items-center gap-2">
+                                    <a
+                                        href={proj.github}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="flex items-center gap-2 hover:text-gray-300"
+                                    >
                                         <FaGithub /> Code
                                     </a>
-                                    <a href={proj.live} className="flex items-center gap-2 text-blue-400">
+
+                                    <a
+                                        href={proj.live}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="flex items-center gap-2 text-blue-400 hover:text-blue-300"
+                                    >
                                         <FaExternalLinkAlt /> Live
                                     </a>
                                 </div>
