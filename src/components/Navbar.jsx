@@ -34,7 +34,7 @@ const Navbar = () => {
 
                     {/* LOGO */}
                     <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">
-                        Pratiksha
+                        Pratiksha portfolio
                     </h1>
 
                     {/* DESKTOP MENU */}
